@@ -47,20 +47,3 @@ In `main()`:
 ```python
 is_ollama = True  # Set to False to use OpenAI ("gpt-4o")
 ```
-
-### Saving & Loading Conversations
-
-```python
-bot.save_conversation("conversation.json")
-bot.load_conversation("conversation.json")
-```
-
-## Logging
-
-Logs are written as JSON strings inside standard log lines to stdout and `chatbot.log`. Handler creation is guarded by `if not logger.handlers:` so instantiating `Chatbot` multiple times does not duplicate log entries.
-
-## Notes & Caveats
-
-- Keep `self.messages` consistent everywhere inside `Chatbot` (avoid mixing `self.message` and `self.messages`).
-- Re-raise exceptions inside `chat()`'s `except Exception` block so API/connection errors aren't masked by `UnboundLocalError`.
-- Pass `encoding="utf-8"` when reading/writing conversation JSON files.
